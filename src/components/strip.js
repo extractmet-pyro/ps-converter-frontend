@@ -1,0 +1,10 @@
+import { s, STAGE, fmt } from './dom.js';
+/* Batch heat strip: the whole cycle as one bar of metal, coloured by bath temperature, notched at every event. */
+const R = [[1100, [64, 22, 20]], [1160, [122, 33, 22]], [1210, [184, 62, 24]], [1250, [224, 112, 38]], [1290, [244, 172, 66]], [1330, [253, 232, 160]]];
+export function heatColor(t) { if (t === null || t === undefined) return 'var(--line)'; if (t <= R[0][0]) return `rgb(${R[0][1]})`; for (let i = 1; i < R.length; i++) if (t <= R[i][0]) { const f = (t - R[i - 1][0]) / (R[i][0] - R[i - 1][0]); return `rgb(${R[i][1].map((c, k) => Math.round(R[i - 1][1][k] + f * (c - R[i - 1][1][k])))})`; } return `rgb(${R.at(-1)[1]})`; }
+export function strip(ctx) {
+  const T = ctx.trend, st = ctx.state; const W = 1200, H = 46, end = Math.max(T.t_min?.at(-1) || 0, st?.status === 'COMPLETE' ? 1 : 420), X = (m) => (W * m) / end; const g = s('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Batch timeline to ${fmt(T.t_min?.at(-1) || 0, 0)} minutes, coloured by bath temperature` });
+  g.append(s('rect', { x: 0, y: 4, width: W, height: 20, fill: 'var(--line)' })); const n = T.t_min?.length || 0, k = Math.max(1, Math.ceil(n / 240)); for (let i = 0; i + 1 < n; i += k) { const j = Math.min(n - 1, i + k); g.append(s('rect', { x: X(T.t_min[i]), y: 4, width: Math.max(0.6, X(T.t_min[j]) - X(T.t_min[i]) + 0.7), height: 20, fill: heatColor(T.T_C[i]) })); }
+  const b = ctx.stages || []; b.forEach((q, i) => { const a = q.t / 60, z = i + 1 < b.length ? b[i + 1].t / 60 : T.t_min?.at(-1) || 0; g.append(s('line', { x1: X(a), x2: X(a), y1: 2, y2: 28, stroke: 'var(--panel)', 'stroke-width': 1.5 })); });
+  if (n) g.append(s('rect', { x: X(T.t_min[n - 1]) - 1.5, y: 0, width: 3, height: 28, fill: 'var(--ink)' })); return { svg: g, labels: b.map((q, i) => { const a = q.t / 60, z = i + 1 < b.length ? b[i + 1].t / 60 : T.t_min?.at(-1) || 0; return { name: STAGE[q.stage] || q.stage, x: (100 * a) / end, w: (100 * (z - a)) / end }; }).filter((q) => q.w > 6.5) };
+}

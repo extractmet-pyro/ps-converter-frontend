@@ -1,0 +1,17 @@
+# Render Blueprint for the static operator desk
+services:
+  - type: web
+    name: ps-converter-frontend
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_BASE_URL
+        sync: false             # e.g. https://ps-converter-backend.onrender.com
+    headers:
+      - { path: /*, name: X-Frame-Options, value: DENY }
+      - { path: /*, name: X-Content-Type-Options, value: nosniff }
+      - { path: /*, name: Referrer-Policy, value: no-referrer }
+      - { path: /assets/*, name: Cache-Control, value: "public, max-age=31536000, immutable" }

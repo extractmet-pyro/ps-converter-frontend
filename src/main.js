@@ -1,0 +1,10 @@
+import '@fontsource/barlow-semi-condensed/400.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/600.css';
+import './styles/tokens.css';
+import './styles/layout.css';
+import './styles/components.css';
+import './styles/charts.css';
+import './styles/responsive.css';
+import { start } from './app.js';
+start(document.getElementById('app'));

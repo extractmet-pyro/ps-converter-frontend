@@ -1,0 +1,9 @@
+/* Muted control-desk base (petrol and verdigris); hot colours belong to the process, status colours only to abnormal states. */
+:root{--ground:#e3e9e6;--panel:#f3f6f4;--raise:#ffffff;--rail:#17302f;--rail-ink:#cfdedb;--ink:#13211f;--ink2:#465a57;--ink3:#5f7370;--line:#c5d0cc;--line2:#a9b8b4;--accent:#0d7a69;--accent-ink:#fff;--focus:#0b5cad;
+--c1:#b85a1a;--c2:#1f6fb2;--c3:#94800a;--c4:#b83270;--c5:#6a4fc4;--c6:#008a5e;--good:#1a7f4b;--warn:#9a6300;--bad:#b3261e;--warn-bg:#fbeecb;--bad-bg:#f8dcd9;--good-bg:#d9efe2;--est:#5f7370;
+--s1:4px;--s2:8px;--s3:12px;--s4:18px;--s5:28px;--r:3px;--font:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;color-scheme:light}
+[data-theme=dark]{--ground:#0c1c1d;--panel:#14292a;--raise:#1b3435;--rail:#0a1617;--rail-ink:#b9cbc8;--ink:#e6efec;--ink2:#a9bdb9;--ink3:#8da39f;--line:#29474a;--line2:#3b5f61;--accent:#45b39d;--accent-ink:#06201c;--focus:#7cb8f5;
+--c1:#cf7130;--c2:#3f8fd2;--c3:#b39a10;--c4:#c4588f;--c5:#8a6fe0;--c6:#14a37a;--good:#4cc38a;--warn:#e5ac3b;--bad:#ff8478;--warn-bg:#3b2f10;--bad-bg:#43201d;--good-bg:#143b2a;--est:#8da39f;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:15px}body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.45 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

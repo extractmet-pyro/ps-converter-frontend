@@ -1,0 +1,4 @@
+{
+  "note": "The API address is fixed at build time through VITE_API_BASE_URL. This file only documents the value; the app does not read it.",
+  "VITE_API_BASE_URL": "https://YOUR-BACKEND.onrender.com"
+}

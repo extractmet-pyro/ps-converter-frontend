@@ -1,0 +1,4 @@
+@media (max-width:1250px){.c3{grid-column:span 6}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+@media (min-width:900px) and (max-width:1250px){.c4,.c6,.c5{grid-column:span 6}}
+@media (max-width:899px){#app{grid-template-columns:minmax(0,1fr)}.rail{display:none;position:fixed;inset:0 auto 0 0;width:240px;z-index:50;grid-row:auto}.rail.open{display:flex}.menu{display:inline-flex}main{padding:var(--s3)}.c3{grid-column:span 12}.strip{padding:4px var(--s3)}.top{padding:var(--s2) var(--s3)}}
+@media print{.rail,.top,.strip,.btn{display:none!important}#app{display:block;height:auto}main{overflow:visible}}
